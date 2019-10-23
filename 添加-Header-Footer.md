@@ -8,7 +8,7 @@
 public class CustomFooterProvider extends BaseSectionHeaderFooter<String> {
 
     private String mTitle;
-
+  
     public CustomFooterProvider(Context context) {
         super(context);
     }
@@ -47,7 +47,8 @@ Header/Footer 中添加监听事件, 这里使用 Demo 中 `NewsHeaderProvider` 
 
 ```java
 public class NewsHeaderProvider extends BaseSectionHeaderFooter<String> {
-
+   
+    // 监听接口定义在 Provider 内部
     public interface NewsHeaderProviderListener {
         void onNotifyHeaderClick();
         void onNotifyFooterClick();
@@ -69,7 +70,7 @@ public class NewsHeaderProvider extends BaseSectionHeaderFooter<String> {
     @Override
     public void onBind(BaseViewHolder holder, IndexPath indexPath) {
         holder.setText(R.id.tv_title, mTitle);
-        holder.setClick(R.id.btn_add_one, this, indexPath);
+        holder.setClick(R.id.btn_add_one, this, indexPath); // 设置按钮点击事件
         holder.setClick(R.id.btn_add_two, this, indexPath);
     }
 
@@ -84,7 +85,8 @@ public class NewsHeaderProvider extends BaseSectionHeaderFooter<String> {
                 break;
         }
     }
-
+    
+    // 在 Adapter 中传入监听实现
     public void setListener(NewsHeaderProviderListener listener) {
         this.mListener = listener;
     }
