@@ -1,4 +1,4 @@
-#### 创建 Header/Footer
+## 创建 Header/Footer
 
 需要继承 `BaseSectionHeaderFooter<T>`, `T` 为外部可能需要传入的数据类型. 若无外部数据传入, 可省略.
 
@@ -32,7 +32,7 @@ public class CustomFooterProvider extends BaseSectionHeaderFooter<String> {
 ```
 > 用户也可自定义数据传入的方法. 这里使用泛型和覆写 `setData(T newData)` 方法是为了统一数据传入 Provider 的入口. 所有开发人员建议都遵循这一个规定. 易于代码的阅读和维护.
 
-#### 将 Header/Footer 设置给对应的 Section
+## 将 Header/Footer 设置给对应的 Section
 
 在 Adapter 中设置给相应的 Section 的 Provider:
 
@@ -41,7 +41,7 @@ mDemoItemProvider.setHeader(mCustomHeaderProvider);
 mDemoItemProvider.setFooter(mCustomFooterProvider);
 ```
 
-#### 监听事件
+## 监听事件
 
 Header/Footer 中添加监听事件, 这里使用 Demo 中 `NewsHeaderProvider` 为例:
 
